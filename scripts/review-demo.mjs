@@ -95,16 +95,10 @@ async function waitReady(page) {
 }
 
 async function runExample(page) {
-  await page.waitForSelector('#tryExampleHero, #tryExample');
-  const hero = await page.$('#tryExampleHero');
-  const visible = hero && await page.evaluate((el) => {
-    const s = getComputedStyle(el);
-    return s.display !== 'none' && s.visibility !== 'hidden';
-  }, hero);
-  if (visible) await page.click('#tryExampleHero');
-  else await page.click('#tryExample');
+  await page.waitForSelector('#tryExampleHero');
+  await page.click('#tryExampleHero');
   await page.waitForSelector('#results:not([hidden])', { timeout: 10000 });
-  await sleep(400);
+  await sleep(900);
 }
 
 async function goRegister(page) {
@@ -137,8 +131,9 @@ async function seedAndOpenAdmin(page, { loginShot, appShot, axeName }) {
   await page.waitForSelector('#app:not([hidden])', { timeout: 8000 });
   await sleep(250);
   const row = await page.$('.reg-row');
-  if (row) { await row.click(); await sleep(250); }
   if (appShot) await shot(page, appShot);
+  if (row) { await row.click(); await sleep(700); }
+  if (appShot) await shot(page, appShot + '-detail');
   if (axeName) await axe(page, axeName);
 }
 
@@ -168,49 +163,77 @@ async function seedAndOpenAdmin(page, { loginShot, appShot, axeName }) {
   await page.close();
 }
 
+async function fillWizard(page, prefix) {
+  const steps = [];
+  await page.waitForSelector('#register:not([hidden])');
+  await sleep(300);
+  await shot(page, `${prefix}-register`);
+  await axe(page, `${prefix}-register`);
+  await overflow(page, `${prefix}-register`);
+  await page.click('#regBtn'); await sleep(450);           // step 2
+  await page.select('#rVenue', 'starcke-park');
+  await page.type('#rAtt', '250');
+  await shot(page, `${prefix}-register-2`);
+  await page.click('#regBtn'); await sleep(450);           // step 3
+  await page.type('#rName', 'Pat Planner'); await page.type('#rOrg', 'Seguin Friends of the Park');
+  await page.type('#rEmail', 'pat@example.org'); await page.type('#rPhone', '830-555-0100');
+  await shot(page, `${prefix}-register-3`);
+  await page.click('#regBtn'); await sleep(450);           // step 4
+  await shot(page, `${prefix}-register-4`);
+  await axe(page, `${prefix}-register-review`);
+  await page.click('#rAgree');
+  await page.click('#regBtn');
+  await page.waitForSelector('#done:not([hidden])', { timeout: 6000 });
+  await sleep(1300);
+  await shot(page, `${prefix}-done`);
+  await axe(page, `${prefix}-done`);
+  await overflow(page, `${prefix}-done`);
+  await page.evaluate(() => document.querySelector('[data-tab="mine"]').click()); await sleep(500);
+  await shot(page, `${prefix}-mine`);
+  await axe(page, `${prefix}-mine`);
+}
+
 async function phoneFlow({ prefix, width, height, ua, isAndroid }) {
   const page = await browser.newPage();
   hookErrors(page, prefix);
   await page.setUserAgent(ua);
   await page.setViewport({ width, height, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await page.goto(BASE + '/', { waitUntil: 'networkidle0' });
-  await page.evaluate(() => { localStorage.removeItem('pis-demo-registrations'); sessionStorage.clear(); });
+  await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+  await page.reload({ waitUntil: 'networkidle0' });
   await waitReady(page);
-  await page.evaluate((android) => {
-    localStorage.removeItem('pis-a2hs-dismissed');
-    const box = document.getElementById('a2hs');
-    const text = document.getElementById('a2hsText');
-    const inst = document.getElementById('a2hsInstall');
-    if (!box || !text) return;
-    box.hidden = false;
-    if (android) {
-      text.textContent = 'Add Plan It Seguin to your Home Screen so it opens like an app.';
-      if (inst) inst.hidden = false;
-    } else {
-      text.textContent = 'Add Plan It Seguin to your Home Screen: tap Share, then Add to Home Screen.';
-      if (inst) inst.hidden = true;
-    }
-  }, !!isAndroid);
-  await sleep(150);
+  await sleep(500);
   await shot(page, `${prefix}-home`);
   await axe(page, `${prefix}-home`);
   await overflow(page, `${prefix}-home`);
+  // home-screen toast appears after about 4 seconds
+  await page.waitForFunction(() => !document.getElementById('a2hs').hidden, { timeout: 8000 }).catch(() => report.notes.push(prefix + ': toast did not appear'));
+  await sleep(700);
+  await shot(page, `${prefix}-home-toast`);
+  await page.click('#a2hsDismiss'); await sleep(200);
+  // scroll the form into view for a second home shot
+  await page.evaluate(() => { document.getElementById('main').scrollTop = 420; }); await sleep(250);
+  await shot(page, `${prefix}-home-scrolled`);
+  await page.evaluate(() => { document.getElementById('main').scrollTop = 0; });
+  // demo chip popover
+  await page.click('#demoChip'); await sleep(350); await shot(page, `${prefix}-demo-info`); await page.click('#demoInfoClose');
 
-  // Dismiss the home-screen hint after the home shot so later screens show the content.
-  await page.evaluate(() => { const b = document.getElementById('a2hsDismiss'); if (b) b.click(); });
-  await sleep(150);
-
-  await runExample(page);
-  await page.evaluate(() => { const m = document.getElementById('main'); if (m) m.scrollTop = 0; window.scrollTo(0, 0); });
+  // loading state then results
+  await page.click('#tryExampleHero'); await sleep(550); await shot(page, `${prefix}-scan`);
+  await page.waitForSelector('#results:not([hidden])', { timeout: 10000 }); await sleep(900);
+  await page.evaluate(() => { const m = document.getElementById('main'); if (m) m.scrollTop = 0; });
   await sleep(200);
   await shot(page, `${prefix}-results`);
   await axe(page, `${prefix}-results`);
   await overflow(page, `${prefix}-results`);
+  for (const [n, y] of [['results-2', 520], ['results-3', 1150], ['results-4', 1900]]) {
+    await page.evaluate((yy) => { document.getElementById('main').scrollTop = yy; }, y); await sleep(300);
+    await shot(page, `${prefix}-${n}`);
+  }
+  await page.evaluate(() => { document.getElementById('main').scrollTop = 0; });
 
-  await goRegister(page);
-  await shot(page, `${prefix}-register`);
-  await axe(page, `${prefix}-register`);
-  await overflow(page, `${prefix}-register`);
+  await page.evaluate(() => document.getElementById('toRegister').click());
+  await fillWizard(page, prefix);
 
   await seedAndOpenAdmin(page, { appShot: `${prefix}-admin`, axeName: `${prefix}-admin` });
   await overflow(page, `${prefix}-admin`);

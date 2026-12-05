@@ -28,7 +28,7 @@
     const tabs = [['new', 'New'], ['approved', 'Approved'], ['declined', 'Declined'], ['all', 'All']];
     $('#tabs').replaceChildren(...tabs.map(([k, label]) => h('button', { type: 'button', class: 'tab', 'aria-pressed': String(filter === k), onclick: () => { filter = k; render(); } }, `${label} (${k === 'all' ? rows.length : counts[k] || 0})`)));
     const shown = rows.filter((r) => filter === 'all' || r.status === filter);
-    $('#list').replaceChildren(...(shown.length ? shown.map((r) => h('button', { type: 'button', class: 'reg-row', 'aria-current': String(current === r.id), onclick: () => { current = r.id; render(); } },
+    $('#list').replaceChildren(...(shown.length ? shown.map((r) => h('button', { type: 'button', class: 'reg-row', 'aria-current': String(current === r.id), onclick: () => { current = r.id; render(); if (matchMedia('(max-width: 700px)').matches) setTimeout(() => $('#detail').scrollIntoView({ block: 'start', behavior: 'smooth' }), 40); } },
       h('b', { text: r.title }), h('span', { class: `st st-${r.status}`, text: r.status }),
       h('span', { class: 'meta', text: `${fmtDate(r.date)} \u00b7 ${r.requestType === 'venue' ? 'Venue request' : 'Notice only'} \u00b7 ${r.organizerName} \u00b7 ${r.ref}` }))) : [h('p', { class: 'sub', text: 'Nothing here yet. Register an event in the demo first, then come back.' })]));
     const r = rows.find((x) => x.id === current);
@@ -69,6 +69,11 @@
     const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'plan-it-seguin-demo-registrations.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
+
+  const chip = $('#demoChip'), info = $('#demoInfo');
+  const setInfo = (o) => { info.hidden = !o; chip.setAttribute('aria-expanded', String(o)); };
+  chip.addEventListener('click', () => setInfo(info.hidden)); $('#demoInfoClose').addEventListener('click', () => setInfo(false));
+  document.addEventListener('click', (e) => { if (!info.hidden && !e.target.closest('.top')) setInfo(false); });
 
   if (sessionStorage.getItem(AUTH_KEY) === '1') showApp(); else showLogin();
 })();

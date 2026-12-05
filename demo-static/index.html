@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Plan It Seguin | Find the best date for your Seguin event.</title>
+  <title>Plan It Seguin | Pick the perfect day for your Seguin event</title>
   <meta name="description" content="Pick a date, see what else is happening around Seguin, and register your event with the City.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#00594c">
@@ -18,6 +18,9 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs><path id="leaflet" d="M0 0C9-12 10-32 0-54-10-32-9-12 0 0Z"/>
+            <g id="pecan"><path d="M0 0V-132" stroke-width="2" fill="none"/><use href="#leaflet" transform="translate(0,-24) rotate(-58) scale(1)"/><use href="#leaflet" transform="translate(0,-24) rotate(58) scale(1)"/><use href="#leaflet" transform="translate(0,-50) rotate(-58) scale(0.94)"/><use href="#leaflet" transform="translate(0,-50) rotate(58) scale(0.94)"/><use href="#leaflet" transform="translate(0,-76) rotate(-58) scale(0.84)"/><use href="#leaflet" transform="translate(0,-76) rotate(58) scale(0.84)"/><use href="#leaflet" transform="translate(0,-102) rotate(-58) scale(0.72)"/><use href="#leaflet" transform="translate(0,-102) rotate(58) scale(0.72)"/><use href="#leaflet" transform="translate(0,-128) scale(.78)"/></g>
+            <path id="star" d="M0.00 -10.00L2.47 -3.40L9.51 -3.09L3.99 1.30L5.88 8.09L0.00 4.20L-5.88 8.09L-3.99 1.30L-9.51 -3.09L-2.47 -3.40Z"/></defs></svg>
   <a class="skip" href="#main">Skip to main content</a>
 
   <header class="top">
@@ -27,41 +30,61 @@
         <span class="brand-text">Plan It Seguin</span>
       </a>
       <div class="top-actions">
-        <span class="pill-proto" title="Prototype. Not an official City of Seguin site.">Prototype</span>
-        <button type="button" id="installBtn" class="btn btn-ghost" hidden>Install app</button>
+        <button type="button" id="demoChip" class="demo-chip" aria-expanded="false" aria-controls="demoInfo"><span class="demo-dot" aria-hidden="true"></span>Demo</button>
+        <button type="button" id="installBtn" class="btn btn-ghost btn-sm" hidden>Install app</button>
+      </div>
+    </div>
+    <div id="demoInfo" class="demo-info" hidden>
+      <div class="wrap demo-info-in">
+        <p><strong>This is a demo.</strong> It runs without accounts or AI. Registrations stay on this device and are not sent to the City. Prototype, not an official City of Seguin site.</p>
+        <button type="button" id="demoInfoClose" class="btn btn-outline btn-sm">Got it</button>
       </div>
     </div>
   </header>
-
-  <aside class="demo-banner" aria-label="Demo notice">
-    <div class="wrap">This is a demo you can show without any accounts. Registrations stay on this device and are not sent to the City.</div>
-  </aside>
 
   <main id="main" tabindex="-1">
 
     <!-- VIEW 1: describe the event -->
     <section data-view="check" id="check">
       <div class="hero">
+        <svg class="hero-art" viewBox="0 0 420 380" aria-hidden="true" focusable="false">
+          
+          <g fill="rgba(255,255,255,.055)" stroke="rgba(143,214,201,.38)" stroke-width="1.4" stroke-linejoin="round">
+            <use href="#pecan" transform="translate(318,350) rotate(-30) scale(1.55)"/>
+            <use href="#pecan" transform="translate(236,392) rotate(-66) scale(1.1)"/>
+            <use href="#pecan" transform="translate(430,250) rotate(14) scale(1.05)"/>
+          </g>
+          <g fill="#f2a900">
+            <use href="#star" transform="translate(64,58) scale(1.5)" opacity=".95"/>
+            <use href="#star" transform="translate(372,44) scale(.95)" opacity=".85"/>
+            <use href="#star" transform="translate(396,148) scale(.6)" opacity=".7"/>
+          </g>
+        </svg>
         <div class="wrap hero-in">
-          <p class="eyebrow">Seguin, Texas</p>
-          <h1>Find the best date for your event.</h1>
-          <svg class="hero-deco" viewBox="0 0 320 300" aria-hidden="true" focusable="false"><rect x="20" y="40" width="280" height="240" rx="22" fill="#fff" opacity=".96"/><path d="M20 62a22 22 0 0 1 22-22h236a22 22 0 0 1 22 22v44H20z" fill="#f2a900"/><rect x="78" y="14" width="12" height="46" rx="6" fill="#00372f"/><rect x="230" y="14" width="12" height="46" rx="6" fill="#00372f"/><g fill="#d3ddd9"><circle cx="62" cy="142" r="11"/><circle cx="112" cy="142" r="11"/><circle cx="162" cy="142" r="11"/><circle cx="212" cy="142" r="11"/><circle cx="262" cy="142" r="11"/><circle cx="62" cy="188" r="11"/><circle cx="112" cy="188" r="11"/><circle cx="212" cy="188" r="11"/><circle cx="262" cy="188" r="11"/><circle cx="62" cy="234" r="11"/><circle cx="112" cy="234" r="11"/><circle cx="162" cy="234" r="11"/><circle cx="262" cy="234" r="11"/></g><g fill="#6bbbae"><circle cx="212" cy="234" r="11"/></g><circle cx="162" cy="188" r="24" fill="#00594c"/><path d="M151 188l8 8 15-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <p class="lede">Tell us what you are planning. We look at what else is happening around Seguin and help you pick a date when your event shines.</p>
+          <p class="eyebrow"><svg viewBox="-11 -11 22 22" aria-hidden="true"><use href="#star"/></svg>Seguin, Texas</p>
+          <h1>Pick the perfect day for your event.</h1>
+          <p class="lede">See what is happening around town, then claim your date.</p>
           <button type="button" id="tryExampleHero" class="example-card">
-            <span class="example-kicker">See it in one tap</span>
-            <strong>Holiday Family Fest</strong>
-            <span class="example-sub">Saturday, Dec 12 · real events around Seguin</span>
+            <span class="ex-tile" aria-hidden="true"><small>Sat</small><b>12</b><small>Dec</small></span>
+            <span class="ex-body">
+              <span class="example-kicker">See it in one tap</span>
+              <strong>Holiday Family Fest</strong>
+              <span class="example-sub">Real events from area calendars</span>
+            </span>
+            <span class="ex-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </button>
+          <ul class="hero-stats" aria-label="What the demo covers">
+            <li><b id="statEvents">280</b> events</li>
+            <li><b>9</b> calendars</li>
+            <li><b>60 mi</b> reach</li>
+          </ul>
         </div>
-        <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c120 30 240 30 360 0s240-30 360 0 240 30 360 0 240-30 360 0v40H0z" fill="#f5f2ea"/></svg>
+        <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46c130 34 250 34 380 0s250-34 380 0 250 34 380 0 210-24 300-8v52H0z" fill="rgba(107,187,174,.28)"/><path d="M0 62c120 26 240 26 360 0s240-26 360 0 240 26 360 0 240-26 360 0v28H0z" fill="#f5f2ea"/></svg>
       </div>
 
       <div class="wrap">
         <form id="checkForm" class="card form-card" novalidate>
-          <h2 class="card-title">Tell us about your event</h2>
-          <p class="example-row">
-            <button type="button" id="tryExample" class="btn btn-outline">Try an example: Holiday Family Fest, Dec 12</button>
-          </p>
+          <h2 class="card-title">Or tell us about your event</h2>
           <div class="field">
             <label for="evName">Event name</label>
             <input id="evName" name="name" type="text" maxlength="80" required autocomplete="off" placeholder="Example: Snow Day in Texas">
@@ -113,26 +136,37 @@
 
     <!-- VIEW 2: results -->
     <section data-view="results" id="results" hidden>
-      <div class="wrap">
+      <div class="wrap res-wrap">
         <h1 class="sr">Your date check results</h1>
-        <p class="crumbs"><button type="button" class="link-btn" data-go="check">&larr; Change my event or date</button></p>
-        <p id="calNote" class="fine demo-cal-note"></p>
+        <div class="res-top">
+          <button type="button" class="back-btn" data-go="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Change event or date</button>
+        </div>
         <div id="warnings"></div>
-        <div id="summary" class="summary" tabindex="-1" aria-live="polite"></div>
+        <div id="summary" class="verdict" tabindex="-1" aria-live="polite"></div>
+        <p id="calNote" class="fine demo-cal-note"></p>
 
         <section class="block" aria-labelledby="sugH" id="sugBlock" hidden>
           <h2 id="sugH">Dates where your event could stand out</h2>
-          <p class="sub">Tap a date to check it.</p>
-          <div id="suggestions" class="chips"></div>
+          <div id="suggestions" class="tiles"></div>
         </section>
 
-        <section class="block" aria-labelledby="tlH">
-          <h2 id="tlH">The weeks around your date</h2>
-          <p class="sub" id="tlSub">Each day shows how much similar activity is nearby. Tap a day for details.</p>
-          <div class="legend" aria-hidden="true"><span class="lg lg-open"></span>Wide open <span class="lg lg-light"></span>Light <span class="lg lg-shared"></span>Shared <span class="lg lg-busy"></span>Busy</div>
-          <div class="strip" id="strip" role="group" aria-label="Days around your date"></div>
-          <div id="dayPanel" class="day-panel" hidden aria-live="polite"></div>
-        </section>
+        <div class="split">
+          <section class="block" aria-labelledby="tlH">
+            <h2 id="tlH">The weeks around your date</h2>
+            <p class="sub" id="tlSub">Each day shows how much similar activity is nearby. Tap a day for details.</p>
+            <div class="legend" aria-hidden="true"><span class="lg lg-open"></span>Wide open <span class="lg lg-light"></span>Light <span class="lg lg-shared"></span>Shared <span class="lg lg-busy"></span>Busy</div>
+            <div class="cal-card">
+              <div class="cal-dow" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+              <div class="cal" id="strip" role="group" aria-label="Days around your date"></div>
+            </div>
+            <div id="dayPanel" class="day-panel" hidden aria-live="polite"></div>
+          </section>
+          <section class="block" aria-labelledby="mapH">
+            <h2 id="mapH">Around Seguin</h2>
+            <p class="sub" id="mapSub"></p>
+            <div class="map-card"><div id="radiusMap"></div></div>
+          </section>
+        </div>
 
         <section class="block" aria-labelledby="mH">
           <h2 id="mH">What else is happening nearby</h2>
@@ -152,25 +186,28 @@
       </div>
     </section>
 
-    <!-- VIEW 3: register -->
+    <!-- VIEW 3: register (4-step wizard) -->
     <section data-view="register" id="register" hidden>
       <div class="wrap narrow">
-        <p class="crumbs"><button type="button" class="link-btn" data-go="results">&larr; Back to my results</button></p>
-        <h1 class="h1-sm">Register your event with the City</h1>
-        <p class="lede-dark">Tell the City what is planned. City staff review every request. Nothing is reserved until staff confirm with you.</p>
-        <form id="regForm" class="card form-card" novalidate>
+        <div class="res-top"><button type="button" class="back-btn" data-go="results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to results</button></div>
+        <h1 class="h1-sm">Register your event</h1>
+        <div class="wiz-head" aria-label="Progress">
+          <p class="wiz-label"><span id="wizNum">Step 1 of 4</span> <span class="wiz-dot" aria-hidden="true">&middot;</span> <b id="wizName">Event</b></p>
+          <div class="wiz-bar" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+        </div>
+        <form id="regForm" class="card form-card wiz" novalidate>
           <input type="text" name="company_website" id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-          <fieldset>
+          <fieldset class="step" data-step="1">
             <legend>What are you asking for?</legend>
-            <label class="choice"><input type="radio" name="requestType" value="venue" checked> <span><strong>Request a City venue</strong><small>Reserve a City park, facility or public space for your event.</small></span></label>
+            <label class="choice"><input type="radio" name="requestType" value="venue" checked> <span><strong>Request a City venue</strong><small>Reserve a City park, facility or public space.</small></span></label>
             <label class="choice"><input type="radio" name="requestType" value="notify"> <span><strong>Just letting the City know</strong><small>Your event is somewhere else, or no City venue is needed.</small></span></label>
-          </fieldset>
-
-          <fieldset>
-            <legend>Your event</legend>
             <div class="field"><label for="rTitle">Event name</label><input id="rTitle" name="title" type="text" maxlength="100" required><p class="err" data-err="title" role="alert"></p></div>
             <div class="field"><label for="rDesc">Event details</label><textarea id="rDesc" name="description" rows="4" maxlength="1000" required></textarea><p class="err" data-err="description" role="alert"></p></div>
+          </fieldset>
+
+          <fieldset class="step" data-step="2" hidden>
+            <legend>When and where</legend>
             <div class="row">
               <div class="field"><label for="rDate">Start date</label><input id="rDate" name="date" type="date" required><p class="err" data-err="date" role="alert"></p></div>
               <div class="field"><label for="rEnd">End date <span class="opt">(if more than one day)</span></label><input id="rEnd" name="endDate" type="date"><p class="err" data-err="endDate" role="alert"></p></div>
@@ -178,16 +215,12 @@
             <div class="row">
               <div class="field"><label for="rStart">Start time</label><input id="rStart" name="startTime" type="time"><p class="err" data-err="startTime" role="alert"></p></div>
               <div class="field"><label for="rEndT">End time</label><input id="rEndT" name="endTime" type="time"><p class="err" data-err="endTime" role="alert"></p></div>
-              <div class="field"><label for="rAtt">Expected attendance</label><input id="rAtt" name="attendance" type="number" min="1" max="200000" inputmode="numeric" required><p class="err" data-err="attendance" role="alert"></p></div>
             </div>
-          </fieldset>
-
-          <fieldset>
-            <legend>Where</legend>
+            <div class="field"><label for="rAtt">Expected attendance</label><input id="rAtt" name="attendance" type="number" min="1" max="200000" inputmode="numeric" required><p class="err" data-err="attendance" role="alert"></p></div>
             <div class="field" id="venueField">
               <label for="rVenue">City venue</label>
               <select id="rVenue" name="venueId"></select>
-              <p class="hint">Venue list is a placeholder for the beta. City staff will confirm what is available.</p>
+              <p class="hint">Venue list is a placeholder for the demo. City staff will confirm what is available.</p>
               <p class="err" data-err="venueId" role="alert"></p>
             </div>
             <div class="field" id="otherField" hidden>
@@ -205,23 +238,26 @@
             </div>
           </fieldset>
 
-          <fieldset>
-            <legend>About you</legend>
-            <div class="row">
-              <div class="field"><label for="rName">Organizer name</label><input id="rName" name="organizerName" type="text" maxlength="80" autocomplete="name" required><p class="err" data-err="organizerName" role="alert"></p></div>
-              <div class="field"><label for="rOrg">Organization <span class="opt">(optional)</span></label><input id="rOrg" name="orgName" type="text" maxlength="100" autocomplete="organization"></div>
-            </div>
-            <div class="row">
-              <div class="field"><label for="rEmail">Email</label><input id="rEmail" name="email" type="email" maxlength="120" autocomplete="email" required><p class="err" data-err="email" role="alert"></p></div>
-              <div class="field"><label for="rPhone">Phone <span class="opt">(optional)</span></label><input id="rPhone" name="phone" type="tel" maxlength="30" autocomplete="tel"><p class="err" data-err="phone" role="alert"></p></div>
-            </div>
+          <fieldset class="step" data-step="3" hidden>
+            <legend>How can the City reach you?</legend>
+            <div class="field"><label for="rName">Organizer name</label><input id="rName" name="organizerName" type="text" maxlength="80" autocomplete="name" required><p class="err" data-err="organizerName" role="alert"></p></div>
+            <div class="field"><label for="rOrg">Organization <span class="opt">(optional)</span></label><input id="rOrg" name="orgName" type="text" maxlength="100" autocomplete="organization"></div>
+            <div class="field"><label for="rEmail">Email</label><input id="rEmail" name="email" type="email" maxlength="120" autocomplete="email" required><p class="err" data-err="email" role="alert"></p></div>
+            <div class="field"><label for="rPhone">Phone <span class="opt">(optional)</span></label><input id="rPhone" name="phone" type="tel" maxlength="30" autocomplete="tel"><p class="err" data-err="phone" role="alert"></p></div>
           </fieldset>
 
-          <label class="check check-box"><input type="checkbox" name="listPublicly" checked> Show my event in Plan It Seguin date checks so other planners can find open dates.</label>
-          <label class="check check-box"><input type="checkbox" name="agree" id="rAgree"> I understand this is a request or notice. The City will follow up, and nothing is reserved until staff confirm. <p class="err" data-err="agree" role="alert"></p></label>
+          <fieldset class="step" data-step="4" hidden>
+            <legend>Review and send</legend>
+            <div id="reviewBox" class="review"></div>
+            <label class="check check-box"><input type="checkbox" name="listPublicly" checked> Show my event in Plan It Seguin date checks so other planners can find open dates.</label>
+            <label class="check check-box"><input type="checkbox" name="agree" id="rAgree"> I understand this is a request or notice. The City will follow up, and nothing is reserved until staff confirm. <p class="err" data-err="agree" role="alert"></p></label>
+          </fieldset>
 
           <p class="err form-err" id="regErr" role="alert"></p>
-          <button class="btn btn-primary btn-lg" type="submit" id="regBtn">Send to the City</button>
+          <div class="wiz-actions">
+            <button type="button" class="btn btn-outline" id="wizBack" hidden>Back</button>
+            <button class="btn btn-primary btn-lg" type="submit" id="regBtn">Continue</button>
+          </div>
         </form>
       </div>
     </section>
@@ -230,16 +266,21 @@
     <section data-view="done" id="done" hidden>
       <div class="wrap narrow">
         <div class="card done-card" tabindex="-1" id="doneCard">
-          <svg class="done-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#00594c"/><path d="M19 33l9 9 18-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h1 class="h1-sm">You are on the City's radar!</h1>
-          <p class="lede-dark">Thanks for planning something for Seguin. Your reference number is <strong id="refNo"></strong>.</p>
+          <svg class="done-icon" viewBox="0 0 80 80" aria-hidden="true"><circle class="d-ring" cx="40" cy="40" r="35" fill="none" stroke="#6bbbae" stroke-width="5"/><circle class="d-fill" cx="40" cy="40" r="35" fill="#00594c"/><path class="d-check" d="M24 41l11 11 21-24" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h1 class="h1-sm">You are on the City&rsquo;s radar!</h1>
+          <p class="lede-dark">Thanks for planning something for Seguin.</p>
+          <div class="ref-chip">Reference <strong id="refNo"></strong></div>
+          <div id="doneSum" class="done-sum"></div>
           <ol class="next">
-            <li>City staff review your registration.</li>
-            <li>If you asked for a venue, staff reach out to confirm availability and any permits.</li>
-            <li>Once approved, your event shows up for other planners looking at dates.</li>
+            <li><span class="nn" aria-hidden="true">1</span><span>City staff review your registration.</span></li>
+            <li><span class="nn" aria-hidden="true">2</span><span>If you asked for a venue, staff reach out to confirm availability and any permits.</span></li>
+            <li><span class="nn" aria-hidden="true">3</span><span>Once approved, your event shows up for other planners looking at dates.</span></li>
           </ol>
-          <p class="fine">In this demo, your registration is saved only on this device. Nothing is sent to the City. Open City staff sign in (demo passcode: seguin) to review it.</p>
-          <button type="button" class="btn btn-primary" data-go="check" id="again">Check another date</button>
+          <p class="fine">In this demo, your registration is saved only on this device. Nothing is sent to the City. Open the Staff tab (demo passcode: seguin) to review it.</p>
+          <div class="btn-row center">
+            <button type="button" class="btn btn-outline" data-go="mine">View my events</button>
+            <button type="button" class="btn btn-primary" data-go="check" id="again">Check another date</button>
+          </div>
         </div>
       </div>
     </section>
@@ -262,14 +303,20 @@
     </div>
   </footer>
 
-  <aside id="a2hs" class="a2hs" hidden>
-    <div class="a2hs-in">
-      <p id="a2hsText">Add Plan It Seguin to your Home Screen so it opens like an app.</p>
-      <div class="a2hs-actions">
-        <button type="button" id="a2hsInstall" class="btn btn-primary" hidden>Install</button>
-        <button type="button" id="a2hsDismiss" class="btn btn-outline">Not now</button>
-      </div>
+  <aside id="scan" class="scan" hidden aria-label="Checking calendars">
+    <div class="scan-in">
+      <svg class="radar" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="72" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/><circle cx="80" cy="80" r="48" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/><circle cx="80" cy="80" r="24" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/><g class="sweep"><path d="M80 80L80 8A72 72 0 0 1 143 44Z" fill="url(#sweepG)"/></g><defs><linearGradient id="sweepG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6bbbae" stop-opacity=".0"/><stop offset="1" stop-color="#6bbbae" stop-opacity=".75"/></linearGradient></defs><g fill="#f2a900"><circle cx="112" cy="52" r="5" class="blip b1"/><circle cx="48" cy="104" r="5" class="blip b2"/><circle cx="104" cy="118" r="5" class="blip b3"/></g><use href="#star" transform="translate(80,80) scale(1.4)" fill="#fff"/></svg>
+      <p class="scan-title" role="status">Checking area calendars&hellip;</p>
+      <p class="scan-town" id="scanTown" aria-hidden="true">Seguin</p>
+      <div class="scan-bar" aria-hidden="true"><span></span></div>
     </div>
+  </aside>
+
+  <aside id="a2hs" class="a2hs" hidden aria-label="Add to Home Screen tip">
+    <span class="a2hs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <p id="a2hsText">Add Plan It Seguin to your Home Screen.</p>
+    <button type="button" id="a2hsInstall" class="btn btn-primary btn-sm" hidden>Install</button>
+    <button type="button" id="a2hsDismiss" class="a2hs-x" aria-label="Dismiss tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   </aside>
 
   <nav class="tabbar" aria-label="Main">
@@ -290,6 +337,7 @@
       <span>Staff</span>
     </a>
   </nav>
+
 
   <script src="/config.js"></script>
   <script src="/match.js"></script>

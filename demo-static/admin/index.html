@@ -13,20 +13,19 @@
 </head><body>
   <a class="skip" href="#main">Skip to main content</a>
   <header class="top"><div class="wrap top-in"><a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f2a900"/><rect x="13" y="16" width="38" height="36" rx="5" fill="#fff"/><path d="M13 21a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v6H13z" fill="#00594c"/><path d="M21 40l7 7 15-16" fill="none" stroke="#00594c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-text">Plan It Seguin <span class="fine staff-tag">staff</span></span></a>
-  <div class="top-actions"><span class="pill-proto">Prototype</span><button type="button" id="logout" class="btn btn-ghost" hidden>Sign out</button></div></div></header>
-  <aside class="demo-banner" aria-label="Demo notice">
-    <div class="wrap">This is a demo you can show without any accounts. Registrations stay on this device and are not sent to the City.</div>
-  </aside>
+  <div class="top-actions"><button type="button" id="demoChip" class="demo-chip" aria-expanded="false" aria-controls="demoInfo"><span class="demo-dot" aria-hidden="true"></span>Demo</button></div></div>
+  <div id="demoInfo" class="demo-info" hidden><div class="wrap demo-info-in"><p><strong>This is a demo.</strong> Registrations stay on this device and are not sent to the City. Prototype, not an official City of Seguin site.</p><button type="button" id="demoInfoClose" class="btn btn-outline btn-sm">Got it</button></div></div></header>
   <main id="main" tabindex="-1" class="wrap adm-main">
     <section id="login" class="card narrow-card">
+      <svg class="lock-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7.5 3v5.2c0 4.4-3 7.7-7.5 9.3C7.5 19.4 4.5 16.1 4.5 11.7V6.5z" fill="#dff1ed" stroke="#00594c" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12.2l2.3 2.3 4.7-5" fill="none" stroke="#00594c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h1 class="h1-sm">Staff sign in</h1>
       <p class="sub">For reviewing event registrations saved in this demo.</p>
       <p class="notice notice-sample">Demo passcode: <strong>seguin</strong></p>
       <form id="loginForm"><div class="field"><label for="pw">Passcode</label><input id="pw" type="password" autocomplete="current-password" required></div><p class="err" id="loginErr" role="alert"></p><button class="btn btn-primary" type="submit">Sign in</button></form>
     </section>
     <section id="app" hidden>
-      <h1 class="h1-sm">Event registrations</h1>
-      <div class="adm-bar"><div class="tabs" id="tabs" role="group" aria-label="Filter by status"></div><button type="button" class="btn btn-outline" id="csvBtn">Download CSV</button></div>
+      <h1 class="h1-sm">Registrations</h1>
+      <div class="adm-bar"><div class="tabs" id="tabs" role="group" aria-label="Filter by status"></div><div class="btn-row tight"><button type="button" class="btn btn-outline" id="csvBtn">Download CSV</button><button type="button" id="logout" class="btn btn-outline" hidden>Sign out</button></div></div>
       <p id="adapterNote" class="fine">These entries live only in this browser. Approving one will make it show up in later date checks on this device.</p>
       <div class="adm-grid"><div class="reg-list" id="list" aria-live="polite"></div><aside class="card detail" id="detail" aria-live="polite"><p class="sub">Choose a registration to review it.</p></aside></div>
     </section>

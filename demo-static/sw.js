@@ -1,6 +1,6 @@
 /* Plan It Seguin demo service worker. Caches the app shell and the bundled calendar so the demo opens offline.
    Registrations live in localStorage, not the cache. */
-const CACHE = 'pis-demo-shell-v1';
+const CACHE = 'pis-demo-shell-v2';
 const SHELL = [
   '/', '/offline.html', '/styles.css', '/app.js', '/match.js', '/config.js', '/events.json',
   '/manifest.webmanifest', '/favicon.svg',
