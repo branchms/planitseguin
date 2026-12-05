@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff review | {{APP_NAME}}</title>
+  <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="{{THEME}}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+</head><body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="top"><div class="wrap top-in"><a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f2a900"/><rect x="13" y="16" width="38" height="36" rx="5" fill="#fff"/><path d="M13 21a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v6H13z" fill="#00594c"/><path d="M21 40l7 7 15-16" fill="none" stroke="#00594c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-text">{{APP_NAME}} <span class="fine staff-tag">staff</span></span></a>
+  <div class="top-actions"><span class="pill-proto">Prototype</span><button type="button" id="logout" class="btn btn-ghost" hidden>Sign out</button></div></div></header>
+  <main id="main" tabindex="-1" class="wrap adm-main">
+    <section id="login" class="card narrow-card" hidden>
+      <h1 class="h1-sm">Staff sign in</h1>
+      <p class="sub">For City staff reviewing event registrations. This beta uses one shared password.</p>
+      <p id="disabled" class="notice notice-sample" hidden>The staff area is switched off until an <code>ADMIN_PASSWORD</code> is set on the server.</p>
+      <form id="loginForm"><div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div><p class="err" id="loginErr" role="alert"></p><button class="btn btn-primary" type="submit">Sign in</button></form>
+    </section>
+    <section id="app" hidden>
+      <h1 class="h1-sm">Event registrations</h1>
+      <div class="adm-bar"><div class="tabs" id="tabs" role="group" aria-label="Filter by status"></div><a class="btn btn-outline" href="/api/admin/export.csv" download>Download CSV</a></div>
+      <p id="adapterNote" class="fine"></p>
+      <div class="adm-grid"><div class="reg-list" id="list" aria-live="polite"></div><aside class="card detail" id="detail" aria-live="polite"><p class="sub">Choose a registration to review it.</p></aside></div>
+    </section>
+  </main>
+  <script src="/admin/admin.js" defer></script>
+</body></html>

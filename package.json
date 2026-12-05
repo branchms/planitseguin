@@ -1,0 +1,25 @@
+{
+  "name": "plan-it-seguin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plan It Seguin - prototype event date finder and registration tool (not an official City of Seguin site)",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/dev-server.mjs",
+    "sweep": "node scripts/sweep-local.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/roboto-slab": "^5.3.0",
+    "@fontsource-variable/source-sans-3": "^5.3.1",
+    "axe-core": "^4.14.1",
+    "puppeteer-core": "^26.0.0"
+  }
+}
